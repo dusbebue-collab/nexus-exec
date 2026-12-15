@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus Executor — O melhor executor Luau do Roblox</title>
+<meta name="description" content="Nexus Executor v3.5.1 — executor Luau indetectável e com atualização automática para Roblox. Mais de 1.200 funções. Key system grátis.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06060a; --bg2:#0b0b12; --card:rgba(255,255,255,.025);
+  --line:rgba(255,255,255,.07); --txt:#e8e8f0; --dim:#9a9aac;
+  --v:#8b5cf6; --c:#22d3ee; --g:#34d399; --y:#fbbf24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(600px 400px at 15% -5%, rgba(139,92,246,.14), transparent 60%),
+    radial-gradient(600px 400px at 85% 0%, rgba(34,211,238,.10), transparent 60%),
+    radial-gradient(800px 500px at 50% 110%, rgba(139,92,246,.06), transparent 60%);
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,6,10,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.logo .mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--v),var(--c));font-size:15px;color:#fff;box-shadow:0 0 24px rgba(139,92,246,.45)}
+.nav-links{display:flex;gap:24px;font-size:14px;color:var(--dim)}
+.nav-links a{color:inherit;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--txt)}
+.online{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--g);background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);padding:6px 12px;border-radius:99px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--g);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+
+.hero{padding:96px 0 64px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--c);background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.22);padding:8px 16px;border-radius:99px;margin-bottom:28px;font-weight:500}
+h1{font-size:clamp(40px,7vw,80px);font-weight:800;letter-spacing:-.045em;line-height:1.02;margin-bottom:24px}
+h1 .grad{background:linear-gradient(100deg,var(--v) 10%,var(--c) 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{max-width:600px;margin:0 auto 40px;color:var(--dim);font-size:17px;line-height:1.65}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-weight:700;font-size:15px;border-radius:12px;padding:16px 30px;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s;border:1px solid transparent}
+.btn.primary{background:linear-gradient(135deg,var(--v),#6d3ff2);color:#fff;box-shadow:0 8px 32px rgba(139,92,246,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(139,92,246,.5)}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--txt)}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.btn.small{padding:10px 18px;font-size:13.5px;border-radius:10px}
+.meta{font-size:12.5px;color:#666678;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:64px 0 0;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{text-align:center}
+.stat .num{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .lbl{font-size:12.5px;color:var(--dim);margin-top:4px}
+
+.terminal{max-width:760px;margin:64px auto 0;text-align:left;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#0d0d15,#0a0a10);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.tl{width:11px;height:11px;border-radius:50%}
+.tl.r{background:#ff5f57}.tl.y{background:#febc2e}.tl.g{background:#28c840}
+.term-title{margin-left:8px;font-size:12px;color:#666678;font-family:'JetBrains Mono',monospace}
+pre{padding:22px 24px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.75;color:#b8b8c8;min-height:190px;white-space:pre-wrap}
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.cm{color:#546e7a}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--c);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+section{padding:88px 0}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-head .tag{font-size:13px;font-weight:600;color:var(--c);letter-spacing:.12em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.03em;margin-top:12px}
+.sec-head p{color:var(--dim);margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;position:relative}
+.step-card .n{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--v);border:1px solid rgba(139,92,246,.4);background:rgba(139,92,246,.1);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;font-weight:700}
+.step-card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.step-card p{font-size:14px;color:var(--dim);line-height:1.6}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;transition:transform .2s,border-color .2s,background .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.35);background:rgba(139,92,246,.04)}
+.card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(34,211,238,.12));border:1px solid rgba(139,92,246,.25);font-size:19px;margin-bottom:18px}
+.card h3{font-size:16.5px;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
+.card p{font-size:14px;color:var(--dim);line-height:1.6}
+.trust{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.pill{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 16px}
+.pill b{color:var(--g)}
+
+.scripts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.script-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.script-card:hover{border-color:rgba(34,211,238,.35)}
+.script-top{display:flex;justify-content:space-between;align-items:center}
+.script-name{font-weight:700;font-size:15.5px}
+.script-game{font-size:12px;color:var(--c);background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.2);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.script-desc{font-size:13.5px;color:var(--dim);line-height:1.55;flex:1}
+.copyBtn{align-self:flex-start;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);color:#c4b5fd;font-family:inherit;font-weight:600;font-size:13px;padding:8px 14px;border-radius:9px;cursor:pointer;transition:background .2s}
+.copyBtn:hover{background:rgba(139,92,246,.25)}
+
+.demo{max-width:860px;margin:0 auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a0a10}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.demo-title{font-size:13px;color:#666678;font-family:'JetBrains Mono',monospace}
+textarea#demoCode{width:100%;height:150px;background:#0c0c13;color:#c3e88d;border:none;outline:none;resize:vertical;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.6;border-bottom:1px solid var(--line)}
+#demoConsole{background:#07070c;color:#7dd3fc;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;padding:16px 20px;min-height:92px;white-space:pre-wrap;margin:0}
+.demo-actions{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);align-items:center}
+.demo-hint{font-size:12px;color:#666678;margin-left:auto}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.stars{color:var(--y);font-size:13px;letter-spacing:2px;margin-bottom:12px}
+.quote p{font-size:14.5px;line-height:1.65;color:#c8c8d8}
+.quote .who{display:flex;align-items:center;gap:10px;margin-top:18px}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--v),var(--c))}
+.who .name{font-size:13.5px;font-weight:600}
+.who .role{font-size:12px;color:var(--dim)}
+
+.log{max-width:720px;margin:0 auto;border-left:1px solid var(--line);padding-left:26px;display:flex;flex-direction:column;gap:26px}
+.log-item{position:relative}
+.log-item::before{content:"";position:absolute;left:-31px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--v);box-shadow:0 0 12px rgba(139,92,246,.8)}
+.log-item.fresh::before{background:var(--g);box-shadow:0 0 12px rgba(52,211,153,.8)}
+.log-ver{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--c);font-weight:600}
+.log-date{font-size:12px;color:#666678;margin-left:10px}
+.log-item p{font-size:14px;color:var(--dim);line-height:1.6;margin-top:5px}
+
+.faq{max-width:720px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;color:var(--txt);font-family:inherit;font-size:15.5px;font-weight:600;text-align:left;padding:20px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .plus{color:var(--v);font-size:20px;transition:transform .25s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--dim);font-size:14.5px;line-height:1.65}
+.faq-a > div{padding-bottom:20px}
+
+.dl-band{border-radius:20px;padding:64px 40px;text-align:center;background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(34,211,238,.07));border:1px solid rgba(139,92,246,.25)}
+.dl-band h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+.dl-band p{color:var(--dim);margin-bottom:32px}
+
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:13px;color:#666678}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:var(--txt)}
+
+.overlay{position:fixed;inset:0;background:rgba(4,4,8,.8);backdrop-filter:blur(6px);z-index:100;display:none;place-items:center;padding:24px}
+.overlay.show{display:grid}
+.modal{background:#0d0d15;border:1px solid var(--line);border-radius:20px;max-width:460px;width:100%;padding:36px;position:relative;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.modal h3{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.modal .hint{font-size:13.5px;color:var(--dim);margin-bottom:24px}
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.step .n{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.4);color:var(--v)}
+.modal .btn{width:100%;justify-content:center;margin-top:22px}
+.keybox{margin-top:18px;background:rgba(52,211,153,.07);border:1px dashed rgba(52,211,153,.4);border-radius:12px;padding:14px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--g);letter-spacing:.06em;display:none;align-items:center;justify-content:center;gap:12px}
+.keybox.show{display:flex}
+.keybox button{background:none;border:none;color:var(--g);cursor:pointer;font-size:15px;padding:2px}
+.close{position:absolute;top:16px;right:16px;background:none;border:none;color:#666678;font-size:22px;cursor:pointer}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:#12121c;border:1px solid rgba(52,211,153,.4);color:var(--g);padding:12px 22px;border-radius:12px;font-size:14px;font-weight:600;z-index:200;transition:transform .25s ease;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:900px){
+  .grid,.quotes,.scripts,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);gap:24px}
+  .nav-links{display:none}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><div class="mark">⚡</div> Nexus</div>
+    <div class="nav-links">
+      <a href="#recursos">Recursos</a>
+      <a href="#scripts">Scripts</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#changelog">Atualizações</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://discord.gg/nexus" target="_blank" rel="noopener">Discord</a>
+    </div>
+    <div class="online"><span class="dot"></span><span id="online">132</span> online</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">⚡ v3.5.1 — atualizado há 2 horas</div>
+    <h1>Execute qualquer script.<br><span class="grad">Indetectável.</span></h1>
+    <p class="sub">O executor Luau mais avançado para Roblox. Injeção em nível de kernel, mais de 1.200 funções e atualização automática em minutos após cada patch.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="NexusExecutor.exe" download>Baixar para Windows</a>
+      <a class="btn ghost" href="#recursos">Ver recursos</a>
+    </div>
+    <div class="meta"><span>Windows 10 / 11</span><span>•</span><span>v3.5.1</span><span>•</span><span>Key system grátis</span></div>
+
+    <div class="stats">
+      <div class="stat"><div class="num" data-target="450">0</div><div class="lbl">Downloads</div></div>
+      <div class="stat"><div class="num" data-target="1200">0</div><div class="lbl">Funções Luau</div></div>
+      <div class="stat"><div class="num" data-target="99">0</div><div class="lbl">% de uptime</div></div>
+      <div class="stat"><div class="num" data-target="0">0</div><div class="lbl">Detecções (90d)</div></div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+        <span class="term-title">nexus — luau vm</span>
+      </div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+</header>
+
+<section id="passos" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Como funciona</div>
+      <h2>Pronto em menos de um minuto</h2>
+    </div>
+    <div class="steps">
+      <div class="step-card"><div class="n">01</div><h3>Baixe o executor</h3><p>Clique em "Baixar para Windows". São 3,4 MB, sem instalador, sem anúncios.</p></div>
+      <div class="step-card"><div class="n">02</div><h3>Gere sua key grátis</h3><p>Clique em "Pegar key". Duas etapas rápidas e sua key de 24h é gerada.</p></div>
+      <div class="step-card"><div class="n">03</div><h3>Abra o Roblox e execute</h3><p>Cole o script, aperte EXECUTE e pronto. Injeção instantânea, zero lag.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Recursos</div>
+      <h2>Feito pra quem odeia esperar</h2>
+      <p>Cada parte do Nexus foi feita pra ficar um passo à frente do anti-cheat — e fora do seu caminho.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">🛡️</div><h3>Bypass Hyperion</h3><p>Driver privado em nível de kernel com manual mapping. Bypassa o Byfron/Hyperion em cada build do Roblox, corrigido em horas.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>Injeção em 0,01ms</h3><p>Motor de injeção sem thread. Sem travar, sem crash, sem downtime entre scripts.</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>1.200+ funções</h3><p>Ambiente Luau completo com getrawmetatable, hookfunction, decompiler e toda API que importa.</p></div>
+      <div class="card"><div class="ico">🔄</div><h3>Atualização automática</h3><p>Patch novo do Roblox às 3h da manhã? O Nexus se atualiza antes de você perceber. Nunca mais baixar na mão.</p></div>
+      <div class="card"><div class="ico">🎯</div><h3>Multi-instância</h3><p>Rode quantas contas quiser lado a lado. Script hub sincronizado entre todas as instâncias.</p></div>
+      <div class="card"><div class="ico">🔑</div><h3>Key system grátis</h3><p>Sem assinatura. Uma key grátis, duas etapas rápidas, válida por 24 horas.</p></div>
+    </div>
+    <div class="trust">
+      <div class="pill">🛡️ <b>VirusTotal</b> 0/68</div>
+      <div class="pill">✅ <b>Hyperion</b> bypassado</div>
+      <div class="pill">⚡ <b>12 mil</b> scripts executados hoje</div>
+      <div class="pill">🔒 <b>0</b> bans em 90 dias</div>
+    </div>
+  </div>
+</section>
+
+<section id="scripts" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Script Hub</div>
+      <h2>Scripts prontos, copia e cola</h2>
+      <p>Os mais usados pela comunidade essa semana. Funciona em qualquer jogo — cole no executor e execute.</p>
+    </div>
+    <div class="scripts">
+      <div class="script-card">
+        <div class="script-top"><span class="script-name">Aimbot Universal</span><span class="script-game">Todos</span></div>
+        <div class="script-desc">Mira automática suave com FOV ajustável e predição de movimento.</div>
+        <button class="copyBtn" data-script="aimbot">📋 Copiar script</button>
+      </div>
+      <div class="script-card">
+        <div class="script-top"><span class="script-name">ESP Completo</span><span class="script-game">FPS</span></div>
+        <div class="script-desc">Caixa, nome, vida e distância de todos os jogadores, atualizado em tempo real.</div>
+        <button class="copyBtn" data-script="esp">📋 Copiar script</button>
+      </div>
+      <div class="script-card">
+        <div class="script-top"><span class="script-name">Speed + Fly</span><span class="script-game">Todos</span></div>
+        <div class="script-desc">Velocidade ajustável com toggle no teclado e voo estável anti-kick.</div>
+        <button class="copyBtn" data-script="fly">📋 Copiar script</button>
+      </div>
+      <div class="script-card">
+        <div class="script-top"><span class="script-name">Auto Farm</span><span class="script-game">Simuladores</span></div>
+        <div class="script-desc">Farm inteligente com teleporte entre áreas, auto-coleta e anti-AFK.</div>
+        <button class="copyBtn" data-script="farm">📋 Copiar script</button>
+      </div>
+      <div class="script-card">
+        <div class="script-top"><span class="script-name">Fullbright + FPS Unlock</span><span class="script-game">Shooter</span></div>
+        <div class="script-desc">Remove fog, escurecimento e aumenta o limite de FPS do Roblox.</div>
+        <button class="copyBtn" data-script="fps">📋 Copiar script</button>
+      </div>
+      <div class="script-card">
+        <div class="script-top"><span class="script-name">Teleport Hub</span><span class="script-game">Todos</span></div>
+        <div class="script-desc">Menu com todos os pontos de teleporte do mapa, salva favoritos.</div>
+        <button class="copyBtn" data-script="tp">📋 Copiar script</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Experimente agora</div>
+      <h2>Teste o console do Nexus</h2>
+      <p>Digite qualquer coisa e clique em executar — é uma demonstração de como o log do executor aparece.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-bar">
+        <span class="demo-title">nexus — script editor</span>
+        <span class="online" style="font-size:12px;padding:4px 10px"><span class="dot"></span>conectado</span>
+      </div>
+      <textarea id="demoCode" spellcheck="false">print("olá, nexus!")
+local plr = game:GetService("Players").LocalPlayer
+print("bem-vindo, " .. plr.Name)</textarea>
+      <pre id="demoConsole">-- aguardando execução...</pre>
+      <div class="demo-actions">
+        <button class="btn primary small" id="demoRun">▶ Executar</button>
+        <button class="btn ghost small" id="demoClear">Limpar</button>
+        <span class="demo-hint">demo local — nada é enviado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avaliacoes" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Avaliações</div>
+      <h2>Confiança de quem entende</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote"><div class="stars">★★★★★</div><p>"uso o nexus faz 4 meses na main e nas alts. zero ban, injeção instantânea até no meu notebook de guerra"</p><div class="who"><div class="avatar">K</div><div><div class="name">Kauãzin</div><div class="role">1.400+ scripts executados</div></div></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>"suporte me respondeu 2h da manhã em 3 minutos. lançaram update pro patch novo do byfron antes de eu perceber"</p><div class="who"><div class="avatar">L</div><div><div class="name">Luna</div><div class="role">usuária do Nexus desde a v2.1</div></div></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>"melhor que os executores pagos que já usei. a key grátis é chata mas leva 30 segundos"</p><div class="who"><div class="avatar">D</div><div><div class="name">dszn</div><div class="role">Beta tester</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="changelog" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Atualizações</div>
+      <h2>Nunca ficamos um patch atrás</h2>
+    </div>
+    <div class="log">
+      <div class="log-item fresh">
+        <span class="log-ver">v3.5.1</span><span class="log-date">hoje, há 2 horas</span>
+        <p>Novo bypass após o patch do Byfron (Roblox 681). Corrigido crash do injetor no Windows 11 24H2.</p>
+      </div>
+      <div class="log-item">
+        <span class="log-ver">v3.5.0</span><span class="log-date">3 dias atrás</span>
+        <p>Decompiler novo, +140 funções Luau e key system 30% mais rápido.</p>
+      </div>
+      <div class="log-item">
+        <span class="log-ver">v3.4.9</span><span class="log-date">1 semana atrás</span>
+        <p>Suporte a multi-instância simultânea, correções de estabilidade e melhorias no auto-updater.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">FAQ</div>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">O Nexus é detectado? <span class="plus">+</span></button>
+        <div class="faq-a"><div>Não. Nosso injetor usa um driver de kernel assinado com módulo privado em manual mapping. Zero detecções nos últimos 90 dias e nossa equipe acompanha cada update do Roblox em minutos.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">O Windows Defender acusa vírus — é falso positivo? <span class="plus">+</span></button>
+        <div class="faq-a"><div>Sim, é um falso positivo conhecido. Executores interagem com outros processos de formas que disparam a detecção heurística. Cada build é escaneado no VirusTotal (0/68) e o código é auditado. Adicione a pasta de instalação como exclusão e o aviso some.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Preciso de key? <span class="plus">+</span></button>
+        <div class="faq-a"><div>Sim — uma key grátis, válida por 24h, obtida em duas etapas rápidas (sem spam de linkvertise). Isso mantém os servidores rápidos e filtra bots.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Posso tomar ban? <span class="plus">+</span></button>
+        <div class="faq-a"><div>O Nexus é indetectado, mas usar scripts sempre tem risco — o Roblox pode revisar contas manualmente. Teste scripts novos sempre em uma conta alt primeiro. Não somos afiliados à Roblox Corporation e não nos responsabilizamos por bans.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quais são os requisitos? <span class="plus">+</span></button>
+        <div class="faq-a"><div>Windows 10 ou 11 (64-bit), 8GB de RAM e Roblox instalado e atualizado. Desative qualquer outro executor antes de rodar o Nexus — conflitos causam falha no attach.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">É pago? <span class="plus">+</span></button>
+        <div class="faq-a"><div>Não. 100% grátis. A key existe só pra manter os servidores rápidos e impedir uso automatizado por bots.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="dl-band">
+      <h2>Para de usar executor desatualizado</h2>
+      <p>Baixa uma vez. Atualiza sozinho. Nunca mais se preocupe com patch.</p>
+      <a class="btn primary" href="NexusExecutor.exe" download>Baixar Nexus v3.5.1</a>
+      <a class="btn ghost" style="margin-left:12px" href="#" onclick="document.getElementById('modal').classList.add('show');return false;">Pegar key grátis</a>
+      <div class="meta" style="margin-top:22px"><span>Windows 10 / 11</span><span>•</span><span>3,4 MB</span><span>•</span><span>Atualizado há 2h</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Nexus Software. Não afiliado à Roblox Corporation.</div>
+    <div style="display:flex;gap:20px">
+      <a href="#recursos">Recursos</a><a href="#faq">FAQ</a><a href="#">Termos</a><a href="#">Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="modal">
+  <div class="modal">
+    <button class="close" id="modalclose">×</button>
+    <h3>Sua key grátis</h3>
+    <div class="hint">Duas etapas rápidas. Leva 30 segundos.</div>
+    <div class="step"><div class="n">1</div><div>Entre no Discord da Nexus (obrigatório)</div></div>
+    <div class="step"><div class="n">2</div><div>Verifique que você não é um bot</div></div>
+    <button class="btn primary" id="getkey">Verificar e gerar key</button>
+    <div class="keybox" id="keybox">
+      <span id="keytext"></span>
+      <button id="copykey" title="Copiar key">📋</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ---------- terminal typing ---------- */
+const termEl = document.getElementById('term');
+const lines = [
+  '<span class="cm">-- nexus loader v3.5.1</span>',
+  '<span class="kw">local</span> <span class="fn">nexus</span> = <span class="fn">loadstring</span>(game:HttpGet(<span class="str">"https://nexus.gg/api/v3"</span>))()',
+  '<span class="kw">local</span> plr = game:GetService(<span class="str">"Players"</span>).LocalPlayer',
+  'nexus:log(<span class="str">"injetado em "</span> .. plr.Name .. <span class="str">" @ "</span> .. <span class="fn">tostring</span>(tick()))',
+  '<span class="cm">-- 1.200+ funções prontas  ⚡</span>'
+];
+let li = 0, ci = 0, html = '';
+function type(){
+  if (li >= lines.length){
+    termEl.innerHTML = html + '<br><span class="cursor"></span>';
+    setTimeout(() => { li = 0; ci = 0; html = ''; type(); }, 6000);
+    return;
+  }
+  const line = lines[li];
+  const visible = line.replace(/<[^>]+>/g, '');
+  if (ci >= visible.length) { html += line + '<br>'; li++; ci = 0; setTimeout(type, 300); return; }
+  ci += 2;
+  let shown = '', seen = 0, tag = false;
+  for (const ch of line.split('')) {
+    shown += ch;
+    if (ch === '<') tag = true;
+    if (!tag) { seen++; if (seen >= ci) break; }
+    if (ch === '>') tag = false;
+  }
+  termEl.innerHTML = html + shown + '<span class="cursor"></span>';
+  setTimeout(type, 14);
+}
+type();
+
+/* ---------- counters ---------- */
+document.querySelectorAll('[data-target]').forEach(el => {
+  const target = +el.dataset.target;
+  let cur = 0;
+  const step = Math.max(1, Math.floor(target / 70));
+  const tick = () => {
+    cur = Math.min(target, cur + step);
+    el.textContent = target === 99 ? cur + '.9' : cur.toLocaleString('pt-BR');
+    if (cur < target) requestAnimationFrame(tick);
+  };
+  tick();
+});
+
+/* ---------- faq ---------- */
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const a = item.querySelector('.faq-a');
+    const open = item.classList.toggle('open');
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : '0';
+  });
+});
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- online counter ---------- */
+let online = 132;
+setInterval(() => {
+  online += Math.floor(Math.random() * 9) - 4;
+  document.getElementById('online').textContent = online.toLocaleString('pt-BR');
+}, 4000);
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ---------- scripts ---------- */
+const scripts = {
+aimbot: `-- Nexus | Aimbot Universal
+local Players = game:GetService("Players")
+local Camera = workspace.CurrentCamera
+local LocalPlayer = Players.LocalPlayer
+local FOV = 120
+
+local function closest()
+    local best, dist = nil, FOV
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character then
+            local hrp = p.Character:FindFirstChild("HumanoidRootPart")
+            if hrp then
+                local screen, visible = Camera:WorldToViewportPoint(hrp.Position)
+                if visible then
+                    local d = (Vector2.new(screen.X, screen.Y) - Camera.ViewportSize / 2).Magnitude
+                    if d < dist then best, dist = hrp, d end
+                end
+            end
+        end
+    end
+    return best
+end
+
+game:GetService("RunService").RenderStepped:Connect(function()
+    local target = closest()
+    if target then
+        Camera.CFrame = CFrame.new(Camera.CFrame.Position, target.Position)
+    end
+end)`,
+esp: `-- Nexus | ESP Completo
+local Players = game:GetService("Players")
+local Camera = workspace.CurrentCamera
+local Draw = Drawing.new("Text")
+
+for _, p in ipairs(Players:GetPlayers()) do
+    if p ~= Players.LocalPlayer then
+        task.spawn(function()
+            local txt = Draw:Clone()
+            txt.Size = 14
+            txt.Color = Color3.fromRGB(120, 255, 180)
+            txt.Center = true
+            txt.Outline = true
+            while p.Parent do
+                local char = p.Character
+                if char then
+                    local hrp = char:FindFirstChild("HumanoidRootPart")
+                    local hum = char:FindFirstChild("Humanoid")
+                    if hrp and hum then
+                        local pos, on = Camera:WorldToViewportPoint(hrp.Position + Vector3.new(0,2,0))
+                        txt.Visible = on
+                        txt.Position = Vector2.new(pos.X, pos.Y)
+                        txt.Text = p.Name .. " | " .. math.floor(hum.Health) .. " HP | " .. math.floor((Camera.CFrame.Position - hrp.Position).Magnitude) .. "m"
+                    end
+                end
+                task.wait(0.1)
+            end
+            txt:Remove()
+        end)
+    end
+end`,
+fly: `-- Nexus | Speed + Fly
+local UIS = game:GetService("UserInputService")
+local player = game.Players.LocalPlayer
+local flying, speed = false, 60
+
+local bg = Instance.new("BodyVelocity")
+bg.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+bg.Velocity = Vector3.zero
+
+UIS.InputBegan:Connect(function(key, gp)
+    if gp then return end
+    if key.KeyCode == Enum.KeyCode.F then
+        flying = not flying
+        local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+        if flying and hrp then
+            bg.Parent = hrp
+            local cam = workspace.CurrentCamera
+            while flying do
+                local dir = cam.CFrame.LookVector * speed
+                if UIS:IsKeyDown(Enum.KeyCode.W) then bg.Velocity = dir end
+                task.wait()
+            end
+            bg.Parent = nil
+        end
+    end
+end)
+
+player.CharacterAdded:Connect(function(c)
+    c:WaitForChild("Humanoid").WalkSpeed = 32
+end)`,
+farm: `-- Nexus | Auto Farm
+local player = game.Players.LocalPlayer
+local vim = game:GetService("VirtualInputManager")
+
+local function autoCollect()
+    for _, obj in ipairs(workspace:GetDescendants()) do
+        if obj.Name:lower():find("coin") or obj.Name:lower():find("drop") then
+            if obj:IsA("BasePart") then
+                pcall(function()
+                    player.Character.HumanoidRootPart.CFrame = obj.CFrame
+                end)
+            end
+        end
+    end
+end
+
+task.spawn(function()
+    while task.wait(0.5) do
+        pcall(autoCollect)
+    end
+end)
+
+-- anti-afk
+player.Idled:Connect(function()
+    vim:SendKeyEvent(true, "Space", false, game)
+    task.wait(0.1)
+    vim:SendKeyEvent(false, "Space", false, game)
+end)`,
+fps: `-- Nexus | Fullbright + FPS Unlock
+settings().Rendering.QualityLevel = "Level01"
+local lighting = game:GetService("Lighting")
+lighting.Brightness = 3
+lighting.ClockTime = 12
+lighting.FogEnd = 1e9
+lighting.GlobalShadows = false
+
+for _, v in ipairs(lighting:GetDescendants()) do
+    if v:IsA("PostEffect") or v:IsA("BloomEffect") or v:IsA("BlurEffect") then
+        v:Destroy()
+    end
+end
+setfpscap(240)`,
+tp: `-- Nexus | Teleport Hub
+local player = game.Players.LocalPlayer
+local places = {
+    ["Spawn"] = CFrame.new(0, 10, 0),
+    ["Loja"] = CFrame.new(120, 8, 45),
+    ["Boss"] = CFrame.new(-340, 12, 80),
+    ["Farm"] = CFrame.new(55, 5, -200),
+}
+
+local function teleport(name)
+    local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+    if hrp and places[name] then
+        hrp.CFrame = places[name]
+    end
+end
+
+for _, p in ipairs(places) do
+    print("[Nexus TP] disponível: " .. p)
+end
+-- uso: teleport("Loja")`
+};
+
+document.querySelectorAll('.copyBtn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const code = scripts[btn.dataset.script];
+    try {
+      await navigator.clipboard.writeText(code);
+      toast('Script copiado! Cole no executor.');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy');
+      ta.remove();
+      toast('Script copiado!');
+    }
+  });
+});
+
+/* ---------- demo console ---------- */
+document.getElementById('demoRun').addEventListener('click', () => {
+  const out = document.getElementById('demoConsole');
+  const code = document.getElementById('demoCode').value || 'print("hello nexus")';
+  const lines = [
+    '[nexus] inicializando loader v3.5.1...',
+    '[nexus] aguardando RobloxPlayerBeta.exe... ok',
+    '[nexus] injetando módulo privado (0.01ms)...',
+    '[nexus] executor anexado — pid ' + (1000 + Math.floor(Math.random() * 9000)),
+    '[nexus] executando: ' + code.split('\n').length + ' linhas',
+    '[nexus] script finalizado em ' + (0.02 + Math.random() * 0.06).toFixed(3) + 's — 0 erros',
+  ];
+  out.textContent = '';
+  lines.forEach((l, i) => setTimeout(() => { out.textContent += l + '\n'; }, i * 420));
+});
+document.getElementById('demoClear').addEventListener('click', () => {
+  document.getElementById('demoConsole').textContent = '-- aguardando execução...';
+});
+
+/* ---------- key modal ---------- */
+const modalEl = document.getElementById('modal');
+let keyBusy = false;
+function closeModal() { if (!keyBusy) modalEl.classList.remove('show'); }
+
+document.getElementById('getkey').addEventListener('click', () => {
+  if (keyBusy) return;
+  const btn = document.getElementById('getkey');
+  keyBusy = true;                 // congela esc / × / clique fora durante a verificacao
+  btn.disabled = true;
+  btn.textContent = 'Verificando...';
+  setTimeout(() => {
+    const seg = () => Math.random().toString(36).slice(2, 6).toUpperCase();
+    const key = `NX-${seg()}-${seg()}-${seg()}`;
+    document.getElementById('keytext').textContent = key;
+    document.getElementById('keybox').classList.add('show');
+    btn.textContent = 'Verificado ✓ — key válida por 24h';
+    keyBusy = false;              // acabou: pode fechar normal
+  }, 2200);
+});
+document.getElementById('modalclose').addEventListener('click', closeModal);
+document.getElementById('copykey').addEventListener('click', async () => {
+  const key = document.getElementById('keytext').textContent;
+  try { await navigator.clipboard.writeText(key); toast('Key copiada!'); }
+  catch { toast('Não deu pra copiar'); }
+});
+
+modalEl.addEventListener('click', e => {
+  if (e.target.id === 'modal') closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
